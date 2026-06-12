@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>cinematic barbershop | Tiger Cuts</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: #080808;
+      color: #f0e9e1;
+      overflow-x: hidden;
+    }
+
+    /* Hero */
+    #hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      background: #080808;
+    }
+
+    #hero-canvas-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    #hero-canvas-container canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ParticleText canvas overlaid */
+    #particle-text-canvas {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      pointer-events: all;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* particles.js behind everything */
+    #particles-js {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Sections below hero */
+    .section {
+      position: relative;
+      z-index: 10;
+      padding: 5rem 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      background: transparent;
+    }
+
+    .section h2 {
+      font-size: 2.8rem;
+      font-weight: 300;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #d4af37;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      padding-bottom: 0.6rem;
+      display: inline-block;
+    }
+
+    .section p {
+      font-size: 1.2rem;
+      line-height: 1.7;
+      max-width: 700px;
+      color: #ccc;
+      font-weight: 300;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2.5rem;
+      margin-top: 2rem;
+    }
+
+    .service-item {
+      background: rgba(20, 18, 15, 0.6);
+      backdrop-filter: blur(2px);
+      padding: 2rem 1.5rem;
+      border-radius: 4px;
+      border: 1px solid #2a2a2a;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .service-item:hover {
+      border-color: #d4af37;
+      transform: translateY(-5px);
+    }
+
+    .service-item h3 {
+      color: #d4af37;
+      font-weight: 400;
+      letter-spacing: 2px;
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-item p {
+      font-size: 0.95rem;
+      color: #aaa;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      margin-top: 1rem;
+      font-size: 1.3rem;
+    }
+
+    .contact-links a {
+      color: #d4af37;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    .contact-links a:hover {
+      border-bottom-color: #d4af37;
+    }
+
+    .footer-note {
+      margin-top: 4rem;
+      font-size: 0.8rem;
+      color: #444;
+      text-align: center;
+      letter-spacing: 2px;
+    }
+
+    /* scroll indicator (minimal) */
+    .scroll-hint {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      color: #d4af37;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      opacity: 0.5;
+      animation: fadeInOut 3s infinite;
+    }
+
+    @keyframes fadeInOut {
+      0% { opacity: 0.2; }
+      50% { opacity: 0.8; }
+      100% { opacity: 0.2; }
+    }
+
+    /* Mobile */
+    @media (max-width: 640px) {
+      .section h2 { font-size: 2.2rem; }
+      .section p { font-size: 1rem; }
+      .services-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LAYER 1: particles.js (ambient) -->
+  <div id="particles-js" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;"></div>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script>
+    particlesJS('particles-js', {
+      "particles": {
+        "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
+        "color": { "value": "#000000" },
+        "shape": { "type": "circle" },
+        "opacity": { "value": 0.4, "random": true },
+        "size": { "value": 3, "random": true },
+        "line_linked": { "enable": false },
+        "move": { "enable": true, "speed": 2, "direction": "none", "random": true, "out_mode": "out" }
+      },
+      "interactivity": {
+        "detect_on": "canvas",
+        "events": {
+          "onhover": { "enable": true, "mode": "repulse" },
+          "onclick": { "enable": true, "mode": "push" },
+          "resize": true
+        }
+      },
+      "retina_detect": true
+    });
+  </script>
+
+  <!-- HERO SECTION -->
+  <div id="hero">
+    <!-- Three.js canvas container -->
+    <div id="hero-canvas-container" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;"></div>
+
+    <!-- ParticleText canvas (layer 3) -->
+    <canvas id="particle-text-canvas" class="buki3d-particle-text" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:5;pointer-events:all;width:100%;height:100%;"></canvas>
+
+    <!-- scroll hint -->
+    <div class="scroll-hint">▼ SCROLL</div>
+  </div>
+
+  <!-- SECTIONS (scroll animated via GSAP) -->
+  <section id="about" class="section">
+    <h2>About</h2>
+    <p>Cinematic barbershop experience rooted in craft. Every fade, every line, every detail — precision and atmosphere merge. We don't just cut hair, we shape presence. Tiger Cuts: where modern luxury meets the classic barber tradition.</p>
+  </section>
+
+  <section id="services" class="section">
+    <h2>Services</h2>
+    <div class="services-grid">
+      <div class="service-item"><h3>Signature Cut</h3><p>Consultation + precision scissor & clipper work. 60min</p></div>
+      <div class="service-item"><h3>Hot Towel Shave</h3><p>Straight razor, steam, warm towels. The ritual.</p></div>
+      <div class="service-item"><h3>Beard Sculpt</h3><p>Line-up, shape, oil treatment. Sharp edges.</p></div>
+      <div class="service-item"><h3>Crown Finish</h3><p>Hair + beard + scalp massage. The full experience.</p></div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <h2>Contact</h2>
+    <div class="contact-links">
+      <a href="#">@tigercuts</a>
+      <a href="#">(832) 555-0180</a>
+      <a href="#">hello@tigercuts.com</a>
+    </div>
+    <p style="margin-top:2rem;">Book your chair. Walk-ins welcome. 1110 Eastside St, Houston TX</p>
+    <div class="footer-note">TIGER CUTS · CINEMATIC BARBERSHOP</div>
+  </section>
+
+  <!-- Three.js libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- RGBELoader for HDR -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/RGBELoader.js"></script>
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <!-- Three.js hero scene: TorusKnot procedural -->
+  <script>
+  (function() {
+    const container = document.getElementById('hero-canvas-container');
+    if (!container) return;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x080808);
+
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 20);
+    camera.position.set(0, 0, 6);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.2;
+    container.appendChild(renderer.domElement);
+
+    // Environment HDR
+    const rgbeLoader = new THREE.RGBELoader();
+    rgbeLoader.load(
+      'https://dl.polyhaven.org/file/ph-hdrs/studio_small_03_1k.hdr',
+      function(texture) {
+        texture.mapping = THREE.EquirectangularReflectionMapping;
+        scene.environment = texture;
+        scene.backgroundIntensity = 0.3;
+      }
+    );
+
+    // Lights (ambient + accent)
+    const ambient = new THREE.AmbientLight(0x404060, 0.4);
+    scene.add(ambient);
+
+    const keyLight = new THREE.DirectionalLight(0xd4af37, 1.2);
+    keyLight.position.set(2, 3, 4);
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0x8a7a5a, 0.6);
+    fillLight.position.set(-3, 1, 2);
+    scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight(0xd4af37, 0.8);
+    rimLight.position.set(0, -2, -5);
+    scene.add(rimLight);
+
+    // Torus Knot (procedural)
+    const geometry = new THREE.TorusKnotGeometry(1.5, 0.4, 128, 16);
+    const material = new THREE.MeshStandardMaterial({
+      color: new THREE.Color(0xd4af37),
+      metalness: 0.7,
+      roughness: 0.25,
+      envMapIntensity: 1.6,
+    });
+    const torusKnot = new THREE.Mesh(geometry, material);
+    scene.add(torusKnot);
+
+    // extra subtle glow ring
+    const ringGeo = new THREE.TorusGeometry(2.1, 0.02, 16, 100);
+    const ringMat = new THREE.MeshStandardMaterial({
+      color: 0xd4af37,
+      emissive: 0xd4af37,
+      emissiveIntensity: 0.15,
+      transparent: true,
+      opacity: 0.2,
+    });
+    const ring = new THREE.Mesh(ringGeo, ringMat);
+    ring.rotation.x = Math.PI / 2;
+    ring.position.y = 0.3;
+    scene.add(ring);
+
+    // Animation
+    let mouseX = 0, mouseY = 0;
+    document.addEventListener('mousemove', (event) => {
+      mouseX = (event.clientX / window.innerWidth) * 2 - 1;
+      mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      torusKnot.rotation.x += 0.004;
+      torusKnot.rotation.y += 0.006;
+      torusKnot.rotation.z += 0.002;
+
+      ring.rotation.z += 0.002;
+      ring.rotation.y += 0.003;
+
+      // subtle mouse parallax
+      torusKnot.position.x += (mouseX * 0.2 - torusKnot.position.x) * 0.05;
+      torusKnot.position.y += (mouseY * 0.2 - torusKnot.position.y) * 0.05;
+
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // Resize
+    window.addEventListener('resize', () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+  })();
+  </script>
+
+  <!-- ParticleText library + init (layer 3) -->
+  <script>
+  // Minimal ParticleText class (standalone, no external dep)
+  (function() {
+    // if ParticleText already defined, skip
+    if (typeof window.ParticleText !== 'undefined') return;
+
+    class ParticleText {
+      constructor(canvas, lines, opts = {}) {
+        this.canvas = canvas;
+        this.ctx = canvas.getContext('2d');
+        this.lines = lines;
+        this.color = opts.color || '#000000';
+        this.particleCount = opts.particleCount || 6000;
+        this.repelRadius = opts.repelRadius || 120;
+        this.repelForce = opts.repelForce || 10;
+        this.idleRotation = opts.idleRotation || false;
+
+        this.particles = [];
+        this.mouse = { x: -1000, y: -1000, radius: this.repelRadius };
+        this.time = 0;
+
+        this.resize();
+        this.initParticles();
+        this.bindEvents();
+        this.animate();
+      }
+
+      resize() {
+        const rect = this.canvas.parentElement.getBoundingClientRect();
+        this.canvas.width = rect.width * window.devicePixelRatio;
+        this.canvas.height = rect.height * window.devicePixelRatio;
+        this.ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+        this.w = rect.width;
+        this.h = rect.height;
+      }
+
+      initParticles() {
+        this.particles = [];
+        for (let i = 0; i < this.particleCount; i++) {
+          this.particles.push({
+            x: Math.random() * this.w,
+            y: Math.random() * this.h,
+            vx: (Math.random() - 0.5) * 0.6,
+            vy: (Math.random() - 0.5) * 0.6,
+            size: Math.random() * 2.2 + 0.6,
+            alpha: Math.random() * 0.6 + 0.25,
+            baseX: 0,
+            baseY: 0,
+          });
+        }
+        // assign target positions based on text
+        this.updateTextTargets();
+      }
+
+      updateTextTargets() {
+        const ctx = this.ctx;
+        const w = this.w;
+        const h = this.h;
+        ctx.clearRect(0, 0, w, h);
+
+        // draw text to get pixel data
+        ctx.fillStyle = '#fff';
+        ctx.font = `bold ${Math.min(w * 0.12, 72)}px system-ui, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        const lineHeight = Math.min(w * 0.13, 80);
+        const startY = h * 0.5 - ((this.lines.length - 1) * lineHeight) / 2;
+
+        this.lines.forEach((line, idx) => {
+          ctx.fillText(line.toUpperCase(), w / 2, startY + idx * lineHeight);
+        });
+
+        const imageData = ctx.getImageData(0, 0, Math.ceil(w), Math.ceil(h));
+        const data = imageData.data;
+        const positions = [];
+        const step = 3;
+
+        for (let y = 0; y < h; y += step) {
+          for (let x = 0; x < w; x += step) {
+            const index = (Math.floor(y) * Math.ceil(w) + Math.floor(x)) * 4;
+            if (data[index] > 128) {
+              positions.push({ x, y });
+            }
+          }
+        }
+
+        // assign to particles
+        for (let i = 0; i < this.particles.length; i++) {
+          if (positions.length > 0) {
+            const pos = positions[Math.floor(Math.random() * positions.length)];
+            this.particles[i].baseX = pos.x;
+            this.particles[i].baseY = pos.y;
+          } else {
+            this.particles[i].baseX = this.w / 2;
+            this.particles[i].baseY = this.h / 2;
+          }
+        }
+      }
+
+      bindEvents() {
+        const onMove = (e) => {
+          const rect = this.canvas.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          this.mouse.x = x;
+          this.mouse.y = y;
+        };
+
+        this.canvas.addEventListener('mousemove', onMove);
+        this.canvas.addEventListener('touchmove', (e) => {
+          e.preventDefault();
+          const touch = e.touches[0];
+          if (!touch) return;
+          const rect = this.canvas.getBoundingClientRect();
+          this.mouse.x = touch.clientX - rect.left;
+          this.mouse.y = touch.clientY - rect.top;
+        }, { passive: false });
+
+        this.canvas.addEventListener('mouseleave', () => {
+          this.mouse.x = -1000;
+          this.mouse.y = -1000;
+        });
+
+        window.addEventListener('resize', () => {
+          this.resize();
+          this.updateTextTargets();
+        });
+      }
+
+      animate() {
+        this.time += 0.01;
+        const ctx = this.ctx;
+        const w = this.w;
+        const h = this.h;
+        ctx.clearRect(0, 0, w, h);
+
+        const particles = this.particles;
+        const mouse = this.mouse;
+        const repelR = this.repelRadius;
+        const repelF = this.repelForce;
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          const dx = p.x - mouse.x;
+          const dy = p.y - mouse.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          let repelX = 0, repelY = 0;
+
+          if (dist < repelR && dist > 0.1) {
+            const force = (repelR - dist) / repelR * repelF;
+            repelX = (dx / dist) * force;
+            repelY = (dy / dist) * force;
+          }
+
+          const targetX = p.baseX + (this.idleRotation ? Math.sin(this.time + i) * 2 : 0);
+          const targetY = p.baseY + (this.idleRotation ? Math.cos(this.time + i) * 2 : 0);
+
+          p.vx += (targetX - p.x) * 0.02 + repelX * 0.2;
+          p.vy += (targetY - p.y) * 0.02 + repelY * 0.2;
+          p.vx *= 0.93;
+          p.vy *= 0.93;
+          p.x += p.vx;
+          p.y += p.vy;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * 0.7, 0, Math.PI * 2);
+          ctx.fillStyle = this.color;
+          ctx.globalAlpha = p.alpha;
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(() => this.animate());
+      }
+    }
+
+    window.ParticleText = ParticleText;
+  })();
+
+  // ── BUKI3D ParticleText instantiation ──
+  (function() {
+    const canvas = document.getElementById('particle-text-canvas');
+    if (!canvas) return;
+
+    const LINES = ["cinematic barbershop", "Excellence in every detail."];
+    const ACCENT = "#d4af37"; // gold accent
+
+    const pt = new ParticleText(canvas, LINES, {
+      color: ACCENT,
+      particleCount: 6000,
+      repelRadius: 120,
+      repelForce: 10,
+      idleRotation: true,
+    });
+
+    window.addEventListener('resize', function() {
+      canvas.style.width = '100%';
+      canvas.style.height = '100%';
+    });
+  })();
+  </script>
+
+  <!-- GSAP scroll animations for sections -->
+  <script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Animate sections on scroll
+  const sections = document.querySelectorAll('.section');
+  sections.forEach((section, i) => {
+    gsap.from(section, {
+      scrollTrigger: {
+        trigger: section,
+        start: 'top 90%',
+        toggleActions: 'play none none reverse',
+      },
+      opacity: 0,
+      y: 50,
+      duration: 1.2,
+      ease: 'power3.out',
+    });
+  });
+
+  // extra fade for hero elements (subtle)
+  gsap.from('.scroll-hint', {
+    scrollTrigger: {
+      trigger: '#hero',
+      start: 'top top',
+      end: 'bottom top',
+      scrub: true,
+    },
+    opacity: 0.1,
+    duration: 0.8,
+  });
+  </script>
+
+</body>
+</html>
