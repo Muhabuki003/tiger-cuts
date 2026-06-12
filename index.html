@@ -1,605 +1,799 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>cinematic barbershop | Tiger Cuts</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Tiger Cuts · Houston Barbershop</title>
+    <!-- Google fonts as specified in design system -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <style>
+        /* ---------- tokens.css (full design tokens) ---------- */
+        :root {
+            /* colors */
+            --bg-deep: #0a0a0b;
+            --bg-surface: #141416;
+            --bg-elevated: #1c1c1f;
+            --text-primary: #f5f5f5;
+            --text-secondary: #8a8a8e;
+            --accent: #d4af37;
+            --accent-hover: #e0c25a;
+            --border: #2a2a2e;
+            --success: #34c759;
+            --warning: #ff9500;
 
-    body {
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-      background: #080808;
-      color: #f0e9e1;
-      overflow-x: hidden;
-    }
+            /* typography */
+            --font-display: 'Inter Tight', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
 
-    /* Hero */
-    #hero {
-      position: relative;
-      width: 100%;
-      height: 100vh;
-      overflow: hidden;
-      background: #080808;
-    }
+            --fs-display: clamp(3rem, 6vw, 6rem);
+            --fw-display: 700;
+            --lh-display: 1.0;
+            --ls-display: -0.02em;
 
-    #hero-canvas-container {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-    }
+            --fs-h1: clamp(2rem, 4vw, 3.5rem);
+            --fw-h1: 600;
+            --lh-h1: 1.1;
+            --ls-h1: -0.01em;
 
-    #hero-canvas-container canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
+            --fs-h2: clamp(1.5rem, 3vw, 2.5rem);
+            --fw-h2: 600;
+            --lh-h2: 1.2;
+            --ls-h2: -0.01em;
 
-    /* ParticleText canvas overlaid */
-    #particle-text-canvas {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 5;
-      pointer-events: all;
-      width: 100%;
-      height: 100%;
-    }
+            --fs-h3: clamp(1.25rem, 2vw, 1.75rem);
+            --fw-h3: 500;
+            --lh-h3: 1.3;
+            --ls-h3: 0em;
 
-    /* particles.js behind everything */
-    #particles-js {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
+            --fs-body: 1rem;
+            --fw-body: 400;
+            --lh-body: 1.6;
+            --ls-body: 0em;
 
-    /* Sections below hero */
-    .section {
-      position: relative;
-      z-index: 10;
-      padding: 5rem 1.5rem;
-      max-width: 1200px;
-      margin: 0 auto;
-      background: transparent;
-    }
+            --fs-small: 0.875rem;
+            --fw-small: 400;
+            --lh-small: 1.5;
+            --ls-small: 0.01em;
 
-    .section h2 {
-      font-size: 2.8rem;
-      font-weight: 300;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: #d4af37;
-      margin-bottom: 2rem;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
-      padding-bottom: 0.6rem;
-      display: inline-block;
-    }
+            --fs-caption: 0.75rem;
+            --fw-caption: 400;
+            --lh-caption: 1.4;
+            --ls-caption: 0.02em;
 
-    .section p {
-      font-size: 1.2rem;
-      line-height: 1.7;
-      max-width: 700px;
-      color: #ccc;
-      font-weight: 300;
-    }
+            --fs-label: 0.875rem;
+            --fw-label: 600;
+            --lh-label: 1;
+            --ls-label: 0.05em;
 
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 2.5rem;
-      margin-top: 2rem;
-    }
+            --fs-mono: 0.875rem;
+            --fw-mono: 400;
+            --lh-mono: 1.5;
+            --ls-mono: 0em;
 
-    .service-item {
-      background: rgba(20, 18, 15, 0.6);
-      backdrop-filter: blur(2px);
-      padding: 2rem 1.5rem;
-      border-radius: 4px;
-      border: 1px solid #2a2a2a;
-      transition: border-color 0.3s, transform 0.3s;
-    }
+            /* spacing */
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 3rem;
+            --space-3xl: 4rem;
 
-    .service-item:hover {
-      border-color: #d4af37;
-      transform: translateY(-5px);
-    }
+            /* radius */
+            --radius-sm: 0.25rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 1rem;
 
-    .service-item h3 {
-      color: #d4af37;
-      font-weight: 400;
-      letter-spacing: 2px;
-      font-size: 1.4rem;
-      margin-bottom: 0.5rem;
-    }
+            /* container */
+            --container-max: 1200px;
 
-    .service-item p {
-      font-size: 0.95rem;
-      color: #aaa;
-    }
+            /* shadows */
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.5);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.6);
+            --shadow-card: 0 4px 6px rgba(0,0,0,0.5);
 
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2.5rem;
-      margin-top: 1rem;
-      font-size: 1.3rem;
-    }
+            /* motion */
+            --motion-fast: 0.15s;
+            --motion-base: 0.2s;
+            --motion-slow: 0.3s;
+            --motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
 
-    .contact-links a {
-      color: #d4af37;
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.2s;
-    }
+            /* z-index */
+            --z-base: 1;
+            --z-sticky: 100;
+            --z-dropdown: 200;
+            --z-modal-backdrop: 300;
+            --z-modal: 400;
+            --z-toast: 500;
+        }
 
-    .contact-links a:hover {
-      border-bottom-color: #d4af37;
-    }
+        /* ---------- global reset & base ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    .footer-note {
-      margin-top: 4rem;
-      font-size: 0.8rem;
-      color: #444;
-      text-align: center;
-      letter-spacing: 2px;
-    }
+        html {
+            scroll-behavior: smooth;
+        }
 
-    /* scroll indicator (minimal) */
-    .scroll-hint {
-      position: absolute;
-      bottom: 30px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 15;
-      color: #d4af37;
-      font-size: 0.75rem;
-      letter-spacing: 3px;
-      opacity: 0.5;
-      animation: fadeInOut 3s infinite;
-    }
+        body {
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: var(--fs-body);
+            line-height: var(--lh-body);
+            letter-spacing: var(--ls-body);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
 
-    @keyframes fadeInOut {
-      0% { opacity: 0.2; }
-      50% { opacity: 0.8; }
-      100% { opacity: 0.2; }
-    }
+        /* ---------- layout helpers ---------- */
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+        }
 
-    /* Mobile */
-    @media (max-width: 640px) {
-      .section h2 { font-size: 2.2rem; }
-      .section p { font-size: 1rem; }
-      .services-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+        section {
+            padding: clamp(4rem, 10vh, 8rem) 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ---------- navigation (fixed) ---------- */
+        .nav-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: var(--z-sticky);
+            background: var(--bg-deep);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(6px);
+            transition: background var(--motion-base) var(--motion-ease);
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-md) var(--space-lg);
+            max-width: var(--container-max);
+            margin: 0 auto;
+        }
+
+        .nav-logo {
+            font-family: var(--font-display);
+            font-size: var(--fs-h3);
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: var(--ls-display);
+        }
+        .nav-logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--space-xl);
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-size: var(--fs-label);
+            font-weight: var(--fw-label);
+            letter-spacing: var(--ls-label);
+            color: var(--text-secondary);
+            transition: color var(--motion-fast) var(--motion-ease);
+            text-transform: uppercase;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent);
+        }
+
+        /* mobile hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            background: transparent;
+            border: none;
+            padding: 6px 0;
+        }
+        .hamburger span {
+            width: 28px;
+            height: 2px;
+            background: var(--text-primary);
+            border-radius: 2px;
+            transition: all var(--motion-base) var(--motion-ease);
+        }
+
+        /* mobile overlay */
+        .mobile-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0,0,0,0.88);
+            backdrop-filter: blur(10px);
+            z-index: var(--z-modal-backdrop);
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2xl);
+        }
+        .mobile-overlay.open {
+            display: flex;
+        }
+        .mobile-overlay a {
+            font-size: var(--fs-h2);
+            font-family: var(--font-display);
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color var(--motion-fast);
+        }
+        .mobile-overlay a:hover {
+            color: var(--accent);
+        }
+        .close-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+            background: transparent;
+            border: none;
+            font-size: 3rem;
+            color: var(--text-primary);
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        /* ---------- hero ---------- */
+        .hero {
+            height: 90vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            background: var(--bg-deep);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 30% 40%, rgba(212,175,55,0.04) 0%, transparent 70%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 950px;
+            padding: var(--space-lg);
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-display);
+            font-size: var(--fs-display);
+            font-weight: var(--fw-display);
+            line-height: var(--lh-display);
+            letter-spacing: var(--ls-display);
+            color: var(--text-primary);
+            margin-bottom: var(--space-md);
+            text-shadow: 0 2px 30px rgba(0,0,0,0.9);
+        }
+        .hero-content h1 span {
+            color: var(--accent);
+        }
+
+        .hero-content .tagline {
+            font-family: var(--font-body);
+            font-size: var(--fs-h3);
+            font-weight: 400;
+            color: var(--text-secondary);
+            margin-bottom: var(--space-xl);
+            letter-spacing: 0.02em;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--bg-deep);
+            font-family: var(--font-body);
+            font-size: var(--fs-label);
+            font-weight: var(--fw-label);
+            letter-spacing: var(--ls-label);
+            text-transform: uppercase;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            transition: background var(--motion-base) var(--motion-ease), transform 0.15s ease;
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+        }
+        .hero-cta:hover {
+            background: var(--accent-hover);
+            transform: scale(1.02);
+        }
+
+        /* ---------- headings / section ---------- */
+        .section-title {
+            font-family: var(--font-display);
+            font-size: var(--fs-h2);
+            font-weight: var(--fw-h2);
+            line-height: var(--lh-h2);
+            letter-spacing: var(--ls-h2);
+            color: var(--text-primary);
+            margin-bottom: var(--space-2xl);
+            text-align: center;
+        }
+        .section-title span {
+            color: var(--accent);
+        }
+
+        /* about */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-2xl);
+            align-items: center;
+        }
+        .about-text p {
+            color: var(--text-secondary);
+            font-size: var(--fs-body);
+            margin-bottom: var(--space-lg);
+            max-width: 540px;
+        }
+        .about-highlight {
+            color: var(--accent);
+            font-weight: 500;
+        }
+        .about-image {
+            background: var(--bg-surface);
+            border-radius: var(--radius-md);
+            aspect-ratio: 4/3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: var(--fs-small);
+            font-family: var(--font-mono);
+            box-shadow: var(--shadow-card);
+            background-image: radial-gradient(circle at 30% 40%, rgba(212,175,55,0.06) 0%, transparent 70%);
+        }
+
+        /* ---------- services ---------- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: var(--space-xl);
+            margin-top: var(--space-lg);
+        }
+        .service-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: var(--space-xl) var(--space-lg);
+            box-shadow: var(--shadow-card);
+            transition: transform var(--motion-base) var(--motion-ease), border-color var(--motion-base);
+            text-align: center;
+        }
+        .service-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+        .service-icon {
+            font-size: 2.8rem;
+            margin-bottom: var(--space-md);
+            display: block;
+        }
+        .service-card h3 {
+            font-family: var(--font-display);
+            font-size: var(--fs-h3);
+            font-weight: var(--fw-h3);
+            margin-bottom: var(--space-sm);
+            color: var(--text-primary);
+        }
+        .service-card .price {
+            font-family: var(--font-mono);
+            color: var(--accent);
+            font-size: var(--fs-mono);
+            margin-bottom: var(--space-sm);
+            letter-spacing: 0.02em;
+        }
+        .service-card p {
+            color: var(--text-secondary);
+            font-size: var(--fs-small);
+        }
+
+        /* ---------- contact ---------- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: var(--space-xl);
+            margin-top: var(--space-lg);
+            text-align: center;
+        }
+        .contact-item {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: var(--space-xl) var(--space-lg);
+            box-shadow: var(--shadow-card);
+        }
+        .contact-item .icon {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: var(--space-sm);
+            display: block;
+        }
+        .contact-item h4 {
+            font-family: var(--font-display);
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: var(--space-xs);
+            font-size: var(--fs-h3);
+        }
+        .contact-item a, .contact-item span {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: var(--fs-body);
+        }
+        .contact-item a:hover {
+            color: var(--accent);
+        }
+
+        /* ---------- footer ---------- */
+        .footer {
+            border-top: 1px solid var(--border);
+            padding: var(--space-lg) 0;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: var(--fs-small);
+            background: var(--bg-deep);
+        }
+
+        /* ---------- responsive ---------- */
+        @media (max-width: 1023px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-xl);
+            }
+            .about-text p {
+                max-width: 100%;
+            }
+            .hero {
+                height: 70vh;
+                min-height: 500px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .nav-links {
+                display: none;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .hero {
+                height: 60vh;
+                min-height: 480px;
+            }
+            .hero-content h1 {
+                font-size: clamp(2.4rem, 12vw, 4rem);
+            }
+            .hero-content .tagline {
+                font-size: var(--fs-body);
+            }
+            .section-title {
+                font-size: var(--fs-h3);
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* tablet adjustments */
+        @media (min-width: 768px) and (max-width: 1023px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* ---------- misc utilities ---------- */
+        .gold-border {
+            border-bottom: 2px solid var(--accent);
+            width: 60px;
+            margin: 0 auto var(--space-lg);
+        }
+        .text-accent {
+            color: var(--accent);
+        }
+
+        /* canvas particles sits behind content */
+        #bk-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ensure content is above canvas */
+        .nav-bar, section, .footer, .mobile-overlay {
+            position: relative;
+            z-index: 2;
+        }
+        .hero-overlay {
+            z-index: 1;
+        }
+        .nav-bar {
+            z-index: var(--z-sticky);
+        }
+        .mobile-overlay {
+            z-index: var(--z-modal-backdrop);
+        }
+    </style>
 </head>
 <body>
 
-  <!-- LAYER 1: particles.js (ambient) -->
-  <div id="particles-js" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;"></div>
-  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
-  <script>
-    particlesJS('particles-js', {
-      "particles": {
-        "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
-        "color": { "value": "#000000" },
-        "shape": { "type": "circle" },
-        "opacity": { "value": 0.4, "random": true },
-        "size": { "value": 3, "random": true },
-        "line_linked": { "enable": false },
-        "move": { "enable": true, "speed": 2, "direction": "none", "random": true, "out_mode": "out" }
-      },
-      "interactivity": {
-        "detect_on": "canvas",
-        "events": {
-          "onhover": { "enable": true, "mode": "repulse" },
-          "onclick": { "enable": true, "mode": "push" },
-          "resize": true
-        }
-      },
-      "retina_detect": true
-    });
-  </script>
+    <!-- particle canvas (as provided) -->
+    <canvas id="bk-particles"></canvas>
 
-  <!-- HERO SECTION -->
-  <div id="hero">
-    <!-- Three.js canvas container -->
-    <div id="hero-canvas-container" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;"></div>
+    <!-- fixed navigation -->
+    <nav class="nav-bar" id="navbar">
+        <div class="nav-inner">
+            <div class="nav-logo">TIGER<span>CUTS</span></div>
+            <ul class="nav-links">
+                <li><a href="#hero" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="hamburger" id="hamburgerBtn" aria-label="menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
 
-    <!-- ParticleText canvas (layer 3) -->
-    <canvas id="particle-text-canvas" class="buki3d-particle-text" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:5;pointer-events:all;width:100%;height:100%;"></canvas>
-
-    <!-- scroll hint -->
-    <div class="scroll-hint">▼ SCROLL</div>
-  </div>
-
-  <!-- SECTIONS (scroll animated via GSAP) -->
-  <section id="about" class="section">
-    <h2>About</h2>
-    <p>Cinematic barbershop experience rooted in craft. Every fade, every line, every detail — precision and atmosphere merge. We don't just cut hair, we shape presence. Tiger Cuts: where modern luxury meets the classic barber tradition.</p>
-  </section>
-
-  <section id="services" class="section">
-    <h2>Services</h2>
-    <div class="services-grid">
-      <div class="service-item"><h3>Signature Cut</h3><p>Consultation + precision scissor & clipper work. 60min</p></div>
-      <div class="service-item"><h3>Hot Towel Shave</h3><p>Straight razor, steam, warm towels. The ritual.</p></div>
-      <div class="service-item"><h3>Beard Sculpt</h3><p>Line-up, shape, oil treatment. Sharp edges.</p></div>
-      <div class="service-item"><h3>Crown Finish</h3><p>Hair + beard + scalp massage. The full experience.</p></div>
+    <!-- mobile overlay -->
+    <div class="mobile-overlay" id="mobileOverlay">
+        <button class="close-btn" id="closeOverlay">&times;</button>
+        <a href="#hero" class="mobile-link">Home</a>
+        <a href="#about" class="mobile-link">About</a>
+        <a href="#services" class="mobile-link">Services</a>
+        <a href="#contact" class="mobile-link">Contact</a>
     </div>
-  </section>
 
-  <section id="contact" class="section">
-    <h2>Contact</h2>
-    <div class="contact-links">
-      <a href="#">@tigercuts</a>
-      <a href="#">(832) 555-0180</a>
-      <a href="#">hello@tigercuts.com</a>
-    </div>
-    <p style="margin-top:2rem;">Book your chair. Walk-ins welcome. 1110 Eastside St, Houston TX</p>
-    <div class="footer-note">TIGER CUTS · CINEMATIC BARBERSHOP</div>
-  </section>
+    <!-- hero section -->
+    <section id="hero" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>TIGER <span>CUTS</span></h1>
+            <p class="tagline">Excellence in every detail. Premium barbering in Houston.</p>
+            <a href="#contact" class="hero-cta">Book now</a>
+        </div>
+    </section>
 
-  <!-- Three.js libraries -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <!-- RGBELoader for HDR -->
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/RGBELoader.js"></script>
-  <!-- GSAP + ScrollTrigger -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- about -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">THE <span>STUDIO</span></h2>
+            <div class="gold-border"></div>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>We are Tiger Cuts — a modern barbershop rooted in precision, craft, and dark luxury. Every cut is sculpted with intention, every shave a ritual.</p>
+                    <p>Located in the heart of Houston, our studio merges cinematic atmosphere with old-school mastery. <span class="about-highlight">Gold details, deep textures, sharp lines.</span> This is not just a haircut; this is an experience.</p>
+                    <p>From classic fades to modern texture work, we treat your hair with the same dedication a tailor treats a suit. <span class="about-highlight">Excellence in every detail.</span></p>
+                </div>
+                <div class="about-image">
+                    <span>✂️ Interior • moody light</span>
+                </div>
+            </div>
+        </div>
+    </section>
 
-  <!-- Three.js hero scene: TorusKnot procedural -->
-  <script>
-  (function() {
-    const container = document.getElementById('hero-canvas-container');
-    if (!container) return;
+    <!-- services -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">PREMIUM <span>SERVICES</span></h2>
+            <div class="gold-border"></div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <span class="service-icon">💈</span>
+                    <h3>Signature Cut</h3>
+                    <div class="price">$55</div>
+                    <p>Precision scissor & clipper work, hot towel finish, and styling.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">🧔</span>
+                    <h3>Luxury Shave</h3>
+                    <div class="price">$45</div>
+                    <p>Straight razor, steam towels, premium balm — the full ritual.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">✂️</span>
+                    <h3>Beard Sculpt</h3>
+                    <div class="price">$35</div>
+                    <p>Line-up, shaping, and oil treatment for a sharp, clean look.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">✨</span>
+                    <h3>Royal Package</h3>
+                    <div class="price">$120</div>
+                    <p>Cut + shave + hot towel + scalp massage. The full Tiger experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x080808);
+    <!-- contact -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">GET IN <span>TOUCH</span></h2>
+            <div class="gold-border"></div>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <span class="icon">📍</span>
+                    <h4>Studio</h4>
+                    <span>3100 Travis St, Suite A<br>Houston, TX 77006</span>
+                </div>
+                <div class="contact-item">
+                    <span class="icon">📞</span>
+                    <h4>Call</h4>
+                    <a href="tel:+17135551234">(713) 555-1234</a>
+                </div>
+                <div class="contact-item">
+                    <span class="icon">✉️</span>
+                    <h4>Email</h4>
+                    <a href="mailto:hello@tigercuts.com">hello@tigercuts.com</a>
+                </div>
+                <div class="contact-item">
+                    <span class="icon">🕐</span>
+                    <h4>Hours</h4>
+                    <span>Mon–Sat: 9am – 7pm<br>Sun: 10am – 4pm</span>
+                </div>
+            </div>
+        </div>
+    </section>
 
-    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 20);
-    camera.position.set(0, 0, 6);
+    <!-- footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 Tiger Cuts · Houston, TX · Excellence in every detail.</p>
+        </div>
+    </footer>
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.2;
-    container.appendChild(renderer.domElement);
+    <!-- all JavaScript -->
+    <script>
+        // --- particle canvas (provided, unchanged) ---
+        (function(){
+            const c=document.getElementById('bk-particles');
+            if(!c)return;
+            const x=c.getContext('2d');
+            let W,H;
+            function r(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;c.style.width=W+'px';c.style.height=H+'px'}
+            window.addEventListener('resize',r);r();
 
-    // Environment HDR
-    const rgbeLoader = new THREE.RGBELoader();
-    rgbeLoader.load(
-      'https://dl.polyhaven.org/file/ph-hdrs/studio_small_03_1k.hdr',
-      function(texture) {
-        texture.mapping = THREE.EquirectangularReflectionMapping;
-        scene.environment = texture;
-        scene.backgroundIntensity = 0.3;
-      }
-    );
-
-    // Lights (ambient + accent)
-    const ambient = new THREE.AmbientLight(0x404060, 0.4);
-    scene.add(ambient);
-
-    const keyLight = new THREE.DirectionalLight(0xd4af37, 1.2);
-    keyLight.position.set(2, 3, 4);
-    scene.add(keyLight);
-
-    const fillLight = new THREE.DirectionalLight(0x8a7a5a, 0.6);
-    fillLight.position.set(-3, 1, 2);
-    scene.add(fillLight);
-
-    const rimLight = new THREE.DirectionalLight(0xd4af37, 0.8);
-    rimLight.position.set(0, -2, -5);
-    scene.add(rimLight);
-
-    // Torus Knot (procedural)
-    const geometry = new THREE.TorusKnotGeometry(1.5, 0.4, 128, 16);
-    const material = new THREE.MeshStandardMaterial({
-      color: new THREE.Color(0xd4af37),
-      metalness: 0.7,
-      roughness: 0.25,
-      envMapIntensity: 1.6,
-    });
-    const torusKnot = new THREE.Mesh(geometry, material);
-    scene.add(torusKnot);
-
-    // extra subtle glow ring
-    const ringGeo = new THREE.TorusGeometry(2.1, 0.02, 16, 100);
-    const ringMat = new THREE.MeshStandardMaterial({
-      color: 0xd4af37,
-      emissive: 0xd4af37,
-      emissiveIntensity: 0.15,
-      transparent: true,
-      opacity: 0.2,
-    });
-    const ring = new THREE.Mesh(ringGeo, ringMat);
-    ring.rotation.x = Math.PI / 2;
-    ring.position.y = 0.3;
-    scene.add(ring);
-
-    // Animation
-    let mouseX = 0, mouseY = 0;
-    document.addEventListener('mousemove', (event) => {
-      mouseX = (event.clientX / window.innerWidth) * 2 - 1;
-      mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
-    });
-
-    function animate() {
-      requestAnimationFrame(animate);
-
-      torusKnot.rotation.x += 0.004;
-      torusKnot.rotation.y += 0.006;
-      torusKnot.rotation.z += 0.002;
-
-      ring.rotation.z += 0.002;
-      ring.rotation.y += 0.003;
-
-      // subtle mouse parallax
-      torusKnot.position.x += (mouseX * 0.2 - torusKnot.position.x) * 0.05;
-      torusKnot.position.y += (mouseY * 0.2 - torusKnot.position.y) * 0.05;
-
-      renderer.render(scene, camera);
-    }
-    animate();
-
-    // Resize
-    window.addEventListener('resize', () => {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-    });
-  })();
-  </script>
-
-  <!-- ParticleText library + init (layer 3) -->
-  <script>
-  // Minimal ParticleText class (standalone, no external dep)
-  (function() {
-    // if ParticleText already defined, skip
-    if (typeof window.ParticleText !== 'undefined') return;
-
-    class ParticleText {
-      constructor(canvas, lines, opts = {}) {
-        this.canvas = canvas;
-        this.ctx = canvas.getContext('2d');
-        this.lines = lines;
-        this.color = opts.color || '#000000';
-        this.particleCount = opts.particleCount || 6000;
-        this.repelRadius = opts.repelRadius || 120;
-        this.repelForce = opts.repelForce || 10;
-        this.idleRotation = opts.idleRotation || false;
-
-        this.particles = [];
-        this.mouse = { x: -1000, y: -1000, radius: this.repelRadius };
-        this.time = 0;
-
-        this.resize();
-        this.initParticles();
-        this.bindEvents();
-        this.animate();
-      }
-
-      resize() {
-        const rect = this.canvas.parentElement.getBoundingClientRect();
-        this.canvas.width = rect.width * window.devicePixelRatio;
-        this.canvas.height = rect.height * window.devicePixelRatio;
-        this.ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
-        this.w = rect.width;
-        this.h = rect.height;
-      }
-
-      initParticles() {
-        this.particles = [];
-        for (let i = 0; i < this.particleCount; i++) {
-          this.particles.push({
-            x: Math.random() * this.w,
-            y: Math.random() * this.h,
-            vx: (Math.random() - 0.5) * 0.6,
-            vy: (Math.random() - 0.5) * 0.6,
-            size: Math.random() * 2.2 + 0.6,
-            alpha: Math.random() * 0.6 + 0.25,
-            baseX: 0,
-            baseY: 0,
-          });
-        }
-        // assign target positions based on text
-        this.updateTextTargets();
-      }
-
-      updateTextTargets() {
-        const ctx = this.ctx;
-        const w = this.w;
-        const h = this.h;
-        ctx.clearRect(0, 0, w, h);
-
-        // draw text to get pixel data
-        ctx.fillStyle = '#fff';
-        ctx.font = `bold ${Math.min(w * 0.12, 72)}px system-ui, sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-
-        const lineHeight = Math.min(w * 0.13, 80);
-        const startY = h * 0.5 - ((this.lines.length - 1) * lineHeight) / 2;
-
-        this.lines.forEach((line, idx) => {
-          ctx.fillText(line.toUpperCase(), w / 2, startY + idx * lineHeight);
-        });
-
-        const imageData = ctx.getImageData(0, 0, Math.ceil(w), Math.ceil(h));
-        const data = imageData.data;
-        const positions = [];
-        const step = 3;
-
-        for (let y = 0; y < h; y += step) {
-          for (let x = 0; x < w; x += step) {
-            const index = (Math.floor(y) * Math.ceil(w) + Math.floor(x)) * 4;
-            if (data[index] > 128) {
-              positions.push({ x, y });
+            const N=30;
+            const PS=[];
+            const ACCENT='rgba(212,175,55,';
+            for(let i=0;i<N;i++){
+                PS.push({
+                    x:Math.random()*W,y:Math.random()*H,
+                    vx:(Math.random()-0.5)*0.8,
+                    vy:(Math.random()-0.5)*0.8,
+                    s:2+Math.random()*3,
+                    o:0.6*Math.random()+0.6*0.3,
+                    p:Math.random()*Math.PI*2
+                });
             }
-          }
-        }
 
-        // assign to particles
-        for (let i = 0; i < this.particles.length; i++) {
-          if (positions.length > 0) {
-            const pos = positions[Math.floor(Math.random() * positions.length)];
-            this.particles[i].baseX = pos.x;
-            this.particles[i].baseY = pos.y;
-          } else {
-            this.particles[i].baseX = this.w / 2;
-            this.particles[i].baseY = this.h / 2;
-          }
-        }
-      }
+            function drawParticles(){
+                for(let i=0;i<N;i++){
+                    const p=PS[i];
+                    p.x+=p.vx;p.y+=p.vy;p.p+=0.02;
+                    if(p.x>W+10)p.x=-10;if(p.x<-10)p.x=W+10;
+                    if(p.y>H+10)p.y=-10;if(p.y<-10)p.y=H+10;
+                    const pulse=0.3+0.7*Math.abs(Math.sin(p.p));
+                    const a=p.o*pulse;
+                    const s=p.s*pulse;
+                    x.beginPath();x.arc(p.x,p.y,s,0,6.28);
+                    x.fillStyle=ACCENT+a+')';
+                    x.fill();
+                    // Glow
+                    const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,s*3);
+                    g.addColorStop(0,ACCENT+(a*0.3)+')');
+                    g.addColorStop(1,'rgba(0,0,0,0)');
+                    x.beginPath();x.arc(p.x,p.y,s*3,0,6.28);
+                    x.fillStyle=g;x.fill();
+                }
+            }
 
-      bindEvents() {
-        const onMove = (e) => {
-          const rect = this.canvas.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          this.mouse.x = x;
-          this.mouse.y = y;
-        };
+            var mx=-9999,my=-9999;
+            c.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY});
+            c.addEventListener('mouseleave',function(){mx=-9999;my=-9999});
 
-        this.canvas.addEventListener('mousemove', onMove);
-        this.canvas.addEventListener('touchmove', (e) => {
-          e.preventDefault();
-          const touch = e.touches[0];
-          if (!touch) return;
-          const rect = this.canvas.getBoundingClientRect();
-          this.mouse.x = touch.clientX - rect.left;
-          this.mouse.y = touch.clientY - rect.top;
-        }, { passive: false });
+            function loop(){
+                x.clearRect(0,0,W,H);
+                drawParticles();
+                requestAnimationFrame(loop);
+            }
+            loop();
+        })();
 
-        this.canvas.addEventListener('mouseleave', () => {
-          this.mouse.x = -1000;
-          this.mouse.y = -1000;
-        });
+        // --- mobile menu ---
+        (function(){
+            const hamburger = document.getElementById('hamburgerBtn');
+            const overlay = document.getElementById('mobileOverlay');
+            const closeBtn = document.getElementById('closeOverlay');
+            const links = document.querySelectorAll('.mobile-link');
 
-        window.addEventListener('resize', () => {
-          this.resize();
-          this.updateTextTargets();
-        });
-      }
+            function openMenu() {
+                overlay.classList.add('open');
+            }
+            function closeMenu() {
+                overlay.classList.remove('open');
+            }
 
-      animate() {
-        this.time += 0.01;
-        const ctx = this.ctx;
-        const w = this.w;
-        const h = this.h;
-        ctx.clearRect(0, 0, w, h);
+            hamburger.addEventListener('click', openMenu);
+            closeBtn.addEventListener('click', closeMenu);
+            links.forEach(link => {
+                link.addEventListener('click', closeMenu);
+            });
+            // close on background click
+            overlay.addEventListener('click', function(e) {
+                if (e.target === overlay) closeMenu();
+            });
+        })();
 
-        const particles = this.particles;
-        const mouse = this.mouse;
-        const repelR = this.repelRadius;
-        const repelF = this.repelForce;
-
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          const dx = p.x - mouse.x;
-          const dy = p.y - mouse.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          let repelX = 0, repelY = 0;
-
-          if (dist < repelR && dist > 0.1) {
-            const force = (repelR - dist) / repelR * repelF;
-            repelX = (dx / dist) * force;
-            repelY = (dy / dist) * force;
-          }
-
-          const targetX = p.baseX + (this.idleRotation ? Math.sin(this.time + i) * 2 : 0);
-          const targetY = p.baseY + (this.idleRotation ? Math.cos(this.time + i) * 2 : 0);
-
-          p.vx += (targetX - p.x) * 0.02 + repelX * 0.2;
-          p.vy += (targetY - p.y) * 0.02 + repelY * 0.2;
-          p.vx *= 0.93;
-          p.vy *= 0.93;
-          p.x += p.vx;
-          p.y += p.vy;
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size * 0.7, 0, Math.PI * 2);
-          ctx.fillStyle = this.color;
-          ctx.globalAlpha = p.alpha;
-          ctx.fill();
-        }
-        ctx.globalAlpha = 1;
-        requestAnimationFrame(() => this.animate());
-      }
-    }
-
-    window.ParticleText = ParticleText;
-  })();
-
-  // ── BUKI3D ParticleText instantiation ──
-  (function() {
-    const canvas = document.getElementById('particle-text-canvas');
-    if (!canvas) return;
-
-    const LINES = ["cinematic barbershop", "Excellence in every detail."];
-    const ACCENT = "#d4af37"; // gold accent
-
-    const pt = new ParticleText(canvas, LINES, {
-      color: ACCENT,
-      particleCount: 6000,
-      repelRadius: 120,
-      repelForce: 10,
-      idleRotation: true,
-    });
-
-    window.addEventListener('resize', function() {
-      canvas.style.width = '100%';
-      canvas.style.height = '100%';
-    });
-  })();
-  </script>
-
-  <!-- GSAP scroll animations for sections -->
-  <script>
-  gsap.registerPlugin(ScrollTrigger);
-
-  // Animate sections on scroll
-  const sections = document.querySelectorAll('.section');
-  sections.forEach((section, i) => {
-    gsap.from(section, {
-      scrollTrigger: {
-        trigger: section,
-        start: 'top 90%',
-        toggleActions: 'play none none reverse',
-      },
-      opacity: 0,
-      y: 50,
-      duration: 1.2,
-      ease: 'power3.out',
-    });
-  });
-
-  // extra fade for hero elements (subtle)
-  gsap.from('.scroll-hint', {
-    scrollTrigger: {
-      trigger: '#hero',
-      start: 'top top',
-      end: 'bottom top',
-      scrub: true,
-    },
-    opacity: 0.1,
-    duration: 0.8,
-  });
-  </script>
-
+        // --- active nav highlight (basic) ---
+        (function(){
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const top = section.offsetTop - 120;
+                    if (window.scrollY >= top) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        })();
+    </script>
 </body>
 </html>
