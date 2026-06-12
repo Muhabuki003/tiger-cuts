@@ -1,799 +1,723 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-    <title>Tiger Cuts · Houston Barbershop</title>
-    <!-- Google fonts as specified in design system -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
-    <style>
-        /* ---------- tokens.css (full design tokens) ---------- */
-        :root {
-            /* colors */
-            --bg-deep: #0a0a0b;
-            --bg-surface: #141416;
-            --bg-elevated: #1c1c1f;
-            --text-primary: #f5f5f5;
-            --text-secondary: #8a8a8e;
-            --accent: #d4af37;
-            --accent-hover: #e0c25a;
-            --border: #2a2a2e;
-            --success: #34c759;
-            --warning: #ff9500;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Tiger Cuts | Premium Barbershop Houston TX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ===== TOKENS (Design System) ===== */
+    :root {
+      --bg-deep: #0a0a0b;
+      --bg-surface: #141416;
+      --bg-elevated: #1c1c1f;
+      --text-primary: #f5f5f7;
+      --text-secondary: #a1a1aa;
+      --accent: #d4af37;
+      --accent-hover: #e5c15a;
+      --accent-muted: #f2d77c;
+      --border: #2a2a2e;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
 
-            /* typography */
-            --font-display: 'Inter Tight', sans-serif;
-            --font-body: 'Inter', sans-serif;
-            --font-mono: 'JetBrains Mono', monospace;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 
-            --fs-display: clamp(3rem, 6vw, 6rem);
-            --fw-display: 700;
-            --lh-display: 1.0;
-            --ls-display: -0.02em;
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 48px;
+      --space-2xl: 96px;
 
-            --fs-h1: clamp(2rem, 4vw, 3.5rem);
-            --fw-h1: 600;
-            --lh-h1: 1.1;
-            --ls-h1: -0.01em;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-xl: 16px;
+      --radius-full: 9999px;
 
-            --fs-h2: clamp(1.5rem, 3vw, 2.5rem);
-            --fw-h2: 600;
-            --lh-h2: 1.2;
-            --ls-h2: -0.01em;
+      --container-max: 1200px;
 
-            --fs-h3: clamp(1.25rem, 2vw, 1.75rem);
-            --fw-h3: 500;
-            --lh-h3: 1.3;
-            --ls-h3: 0em;
+      --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.6), 0 1px 2px rgba(0, 0, 0, 0.4);
+      --shadow-card: 0 4px 6px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.3);
+      --shadow-elevated: 0 10px 25px rgba(0, 0, 0, 0.6), 0 4px 10px rgba(0, 0, 0, 0.4);
+      --shadow-highest: 0 20px 50px rgba(0, 0, 0, 0.7), 0 8px 20px rgba(0, 0, 0, 0.5);
 
-            --fs-body: 1rem;
-            --fw-body: 400;
-            --lh-body: 1.6;
-            --ls-body: 0em;
+      --motion-fast: 150ms;
+      --motion-base: 300ms;
+      --motion-slow: 500ms;
 
-            --fs-small: 0.875rem;
-            --fw-small: 400;
-            --lh-small: 1.5;
-            --ls-small: 0.01em;
+      --z-base: 0;
+      --z-nav: 100;
+      --z-overlay: 200;
+      --z-modal: 300;
+      --z-tooltip: 400;
+      --z-highest: 500;
+    }
 
-            --fs-caption: 0.75rem;
-            --fw-caption: 400;
-            --lh-caption: 1.4;
-            --ls-caption: 0.02em;
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
 
-            --fs-label: 0.875rem;
-            --fw-label: 600;
-            --lh-label: 1;
-            --ls-label: 0.05em;
+    /* focus visible */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
 
-            --fs-mono: 0.875rem;
-            --fw-mono: 400;
-            --lh-mono: 1.5;
-            --ls-mono: 0em;
+    /* ===== CONTAINER ===== */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding-left: var(--space-lg);
+      padding-right: var(--space-lg);
+    }
+    @media (min-width: 768px) {
+      .container { padding-left: var(--space-xl); padding-right: var(--space-xl); }
+    }
+    @media (min-width: 1024px) {
+      .container { padding-left: 80px; padding-right: 80px; }
+    }
 
-            /* spacing */
-            --space-xs: 0.25rem;
-            --space-sm: 0.5rem;
-            --space-md: 1rem;
-            --space-lg: 1.5rem;
-            --space-xl: 2rem;
-            --space-2xl: 3rem;
-            --space-3xl: 4rem;
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: var(--font-body); font-weight: 600;
+      padding: 12px 28px; border-radius: var(--radius-sm);
+      cursor: pointer; transition: all var(--motion-base) ease;
+      border: none; font-size: 1rem; line-height: 1.2;
+      background: transparent;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg-deep);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      box-shadow: var(--shadow-card);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+    .btn-secondary:hover {
+      background: var(--accent);
+      color: var(--bg-deep);
+    }
+    .btn-ghost {
+      color: var(--text-secondary);
+    }
+    .btn-ghost:hover {
+      color: var(--text-primary);
+      text-decoration: underline;
+    }
 
-            /* radius */
-            --radius-sm: 0.25rem;
-            --radius-md: 0.5rem;
-            --radius-lg: 1rem;
+    /* ===== GLASS NAV ===== */
+    .navbar {
+      position: fixed; top: 0; left: 0; width: 100%;
+      z-index: var(--z-nav);
+      background: var(--bg-surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 var(--space-lg);
+      transition: background var(--motion-base) ease, border var(--motion-base) ease;
+    }
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      padding-left: 0; padding-right: 0;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--text-primary); }
+    .nav-links { display: flex; gap: var(--space-xl); align-items: center; }
+    .nav-links a {
+      color: var(--text-secondary);
+      font-weight: 500;
+      transition: color var(--motion-fast) ease;
+      position: relative;
+      padding-bottom: 4px;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 0; height: 1px;
+      background: var(--accent);
+      transition: width var(--motion-base) ease;
+    }
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a.active { color: var(--accent); }
 
-            /* container */
-            --container-max: 1200px;
+    /* hamburger */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer;
+      padding: 8px; z-index: 10;
+    }
+    .hamburger span {
+      display: block; width: 26px; height: 2px;
+      background: var(--text-primary);
+      border-radius: 2px; transition: all var(--motion-base) ease;
+    }
+    .mobile-drawer {
+      position: fixed; top: 0; right: -100%;
+      width: 280px; height: 100vh;
+      background: var(--bg-surface);
+      backdrop-filter: blur(16px);
+      padding: 80px 32px 32px;
+      transition: right 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: var(--z-modal);
+      display: flex; flex-direction: column; gap: 24px;
+      border-left: 1px solid var(--border);
+    }
+    .mobile-drawer.open { right: 0; }
+    .mobile-drawer a {
+      color: var(--text-secondary);
+      font-size: 1.2rem;
+      font-weight: 500;
+      transition: color var(--motion-fast) ease;
+    }
+    .mobile-drawer a:hover { color: var(--accent); }
+    .drawer-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: calc(var(--z-modal) - 1);
+      opacity: 0; pointer-events: none;
+      transition: opacity var(--motion-base) ease;
+    }
+    .drawer-overlay.show { opacity: 1; pointer-events: auto; }
 
-            /* shadows */
-            --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
-            --shadow-md: 0 4px 6px rgba(0,0,0,0.5);
-            --shadow-lg: 0 10px 25px rgba(0,0,0,0.6);
-            --shadow-card: 0 4px 6px rgba(0,0,0,0.5);
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+    }
 
-            /* motion */
-            --motion-fast: 0.15s;
-            --motion-base: 0.2s;
-            --motion-slow: 0.3s;
-            --motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex; align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding-top: 64px;
+    }
+    .hero-bg {
+      position: absolute; top: -20%; left: 0;
+      width: 110%; height: 130%;
+      background: radial-gradient(ellipse at 60% 30%, #1e1e24 0%, var(--bg-deep) 75%);
+      z-index: 0;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIHN0cm9rZT0iIzJhMmEyZSIgc3Ryb2tlLXdpZHRoPSIwLjUiPjxjaXJjbGUgY3g9IjEwIiBjeT0iMTAiIHI9IjMuNSIvPjwvZz48L2c+PC9zdmc+');
+      opacity: 0.15;
+      background-size: 60px 60px;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 960px;
+      padding: var(--space-lg);
+    }
+    .hero-headline {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 4rem;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--text-primary);
+      margin-bottom: var(--space-md);
+    }
+    .hero-headline .char { display: inline-block; }
+    .hero-sub {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-xl);
+      max-width: 600px;
+      margin-left: auto; margin-right: auto;
+    }
+    .hero-cta {
+      display: inline-block;
+      font-size: 1.1rem;
+      padding: 14px 40px;
+    }
 
-            /* z-index */
-            --z-base: 1;
-            --z-sticky: 100;
-            --z-dropdown: 200;
-            --z-modal-backdrop: 300;
-            --z-modal: 400;
-            --z-toast: 500;
-        }
+    /* hero particles canvas fixed */
+    #bk-particles {
+      position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0; pointer-events: none;
+    }
 
-        /* ---------- global reset & base ---------- */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    @media (max-width: 768px) {
+      .hero-headline { font-size: 2.8rem; }
+      .hero-sub { font-size: 1rem; }
+    }
+    @media (max-width: 480px) {
+      .hero-headline { font-size: 2rem; }
+    }
 
-        html {
-            scroll-behavior: smooth;
-        }
+    /* ===== SECTION ===== */
+    section {
+      padding: var(--space-2xl) 0;
+      position: relative;
+      z-index: 1;
+    }
+    .section-reveal {
+      will-change: clip-path, opacity;
+    }
 
-        body {
-            background: var(--bg-deep);
-            color: var(--text-primary);
-            font-family: var(--font-body);
-            font-size: var(--fs-body);
-            line-height: var(--lh-body);
-            letter-spacing: var(--ls-body);
-            -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
-        }
+    /* headers */
+    .section-header {
+      text-align: center;
+      margin-bottom: var(--space-xl);
+    }
+    .section-header h2 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 2.5rem;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-bottom: var(--space-md);
+    }
+    .section-header .gold-line {
+      width: 60px; height: 2px;
+      background: var(--accent);
+      margin: 12px auto 0;
+    }
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
 
-        /* ---------- layout helpers ---------- */
-        .container {
-            max-width: var(--container-max);
-            margin: 0 auto;
-            padding: 0 var(--space-lg);
-        }
+    /* ===== ABOUT ===== */
+    .about-grid {
+      display: grid; gap: var(--space-xl);
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+    .about-text h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.8rem;
+      margin-bottom: var(--space-md);
+    }
+    .about-text p {
+      color: var(--text-secondary);
+      margin-bottom: var(--space-md);
+    }
+    .about-image {
+      background: var(--bg-elevated);
+      border-radius: var(--radius-lg);
+      height: 300px;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .about-image svg { opacity: 0.2; width: 80px; height: 80px; stroke: var(--accent); }
 
-        section {
-            padding: clamp(4rem, 10vh, 8rem) 0;
-            position: relative;
-            z-index: 1;
-        }
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .section-header h2 { font-size: 2rem; }
+    }
 
-        /* ---------- navigation (fixed) ---------- */
-        .nav-bar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: var(--z-sticky);
-            background: var(--bg-deep);
-            border-bottom: 1px solid var(--border);
-            backdrop-filter: blur(6px);
-            transition: background var(--motion-base) var(--motion-ease);
-        }
+    /* ===== SERVICES ===== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: var(--space-lg);
+    }
+    .service-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg) var(--space-lg);
+      transition: all var(--motion-base) ease;
+      box-shadow: var(--shadow-card);
+      text-align: center;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-elevated);
+      border-color: var(--accent);
+    }
+    .service-icon {
+      width: 56px; height: 56px;
+      margin: 0 auto var(--space-md);
+      color: var(--accent);
+    }
+    .service-card h3 {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin-bottom: var(--space-sm);
+    }
+    .service-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
 
-        .nav-inner {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: var(--space-md) var(--space-lg);
-            max-width: var(--container-max);
-            margin: 0 auto;
-        }
+    /* ===== TESTIMONIALS ===== */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-lg);
+    }
+    .testi-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+    }
+    .testi-card .stars {
+      color: var(--accent);
+      margin-bottom: var(--space-sm);
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+    }
+    .testi-card blockquote {
+      color: var(--text-secondary);
+      font-style: italic;
+      margin-bottom: var(--space-md);
+      line-height: 1.6;
+    }
+    .testi-card cite {
+      font-style: normal;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
 
-        .nav-logo {
-            font-family: var(--font-display);
-            font-size: var(--fs-h3);
-            font-weight: 600;
-            color: var(--text-primary);
-            letter-spacing: var(--ls-display);
-        }
-        .nav-logo span {
-            color: var(--accent);
-        }
+    /* ===== CONTACT ===== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+    }
+    .contact-info {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+    }
+    .contact-info h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.5rem;
+      margin-bottom: var(--space-md);
+    }
+    .contact-item {
+      display: flex; gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      align-items: flex-start;
+    }
+    .contact-item svg {
+      color: var(--accent);
+      width: 22px; height: 22px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .contact-item span { color: var(--text-secondary); }
 
-        .nav-links {
-            display: flex;
-            gap: var(--space-xl);
-            list-style: none;
-            align-items: center;
-        }
+    .contact-form {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      transition: border var(--motion-fast) ease, box-shadow var(--motion-fast) ease;
+      margin-bottom: var(--space-md);
+    }
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder {
+      color: var(--text-secondary);
+      opacity: 0.6;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+    }
+    .contact-form textarea { min-height: 120px; resize: vertical; }
 
-        .nav-links a {
-            text-decoration: none;
-            font-family: var(--font-body);
-            font-size: var(--fs-label);
-            font-weight: var(--fw-label);
-            letter-spacing: var(--ls-label);
-            color: var(--text-secondary);
-            transition: color var(--motion-fast) var(--motion-ease);
-            text-transform: uppercase;
-        }
-        .nav-links a:hover,
-        .nav-links a.active {
-            color: var(--accent);
-        }
+    @media (max-width: 768px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
 
-        /* mobile hamburger */
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            cursor: pointer;
-            gap: 5px;
-            background: transparent;
-            border: none;
-            padding: 6px 0;
-        }
-        .hamburger span {
-            width: 28px;
-            height: 2px;
-            background: var(--text-primary);
-            border-radius: 2px;
-            transition: all var(--motion-base) var(--motion-ease);
-        }
+    /* ===== FOOTER ===== */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: var(--space-xl) 0;
+      text-align: center;
+    }
+    .footer .social-links {
+      display: flex; justify-content: center; gap: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .footer .social-links a {
+      color: var(--text-secondary);
+      transition: color var(--motion-fast) ease;
+    }
+    .footer .social-links a:hover { color: var(--accent); }
+    .footer p { color: var(--text-secondary); font-size: 0.875rem; }
 
-        /* mobile overlay */
-        .mobile-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100vh;
-            background: rgba(0,0,0,0.88);
-            backdrop-filter: blur(10px);
-            z-index: var(--z-modal-backdrop);
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: var(--space-2xl);
-        }
-        .mobile-overlay.open {
-            display: flex;
-        }
-        .mobile-overlay a {
-            font-size: var(--fs-h2);
-            font-family: var(--font-display);
-            color: var(--text-primary);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color var(--motion-fast);
-        }
-        .mobile-overlay a:hover {
-            color: var(--accent);
-        }
-        .close-btn {
-            position: absolute;
-            top: 1.5rem;
-            right: 2rem;
-            background: transparent;
-            border: none;
-            font-size: 3rem;
-            color: var(--text-primary);
-            cursor: pointer;
-            line-height: 1;
-        }
+    /* ===== PARALLAX ===== */
+    .parallax-container {
+      position: relative;
+      overflow: hidden;
+    }
+    .parallax-layer {
+      will-change: transform;
+      pointer-events: none;
+    }
 
-        /* ---------- hero ---------- */
-        .hero {
-            height: 90vh;
-            min-height: 600px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            position: relative;
-            z-index: 1;
-            background: var(--bg-deep);
-        }
-
-        .hero-overlay {
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(ellipse at 30% 40%, rgba(212,175,55,0.04) 0%, transparent 70%);
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            max-width: 950px;
-            padding: var(--space-lg);
-        }
-
-        .hero-content h1 {
-            font-family: var(--font-display);
-            font-size: var(--fs-display);
-            font-weight: var(--fw-display);
-            line-height: var(--lh-display);
-            letter-spacing: var(--ls-display);
-            color: var(--text-primary);
-            margin-bottom: var(--space-md);
-            text-shadow: 0 2px 30px rgba(0,0,0,0.9);
-        }
-        .hero-content h1 span {
-            color: var(--accent);
-        }
-
-        .hero-content .tagline {
-            font-family: var(--font-body);
-            font-size: var(--fs-h3);
-            font-weight: 400;
-            color: var(--text-secondary);
-            margin-bottom: var(--space-xl);
-            letter-spacing: 0.02em;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .hero-cta {
-            display: inline-block;
-            background: var(--accent);
-            color: var(--bg-deep);
-            font-family: var(--font-body);
-            font-size: var(--fs-label);
-            font-weight: var(--fw-label);
-            letter-spacing: var(--ls-label);
-            text-transform: uppercase;
-            padding: 0.75rem 2rem;
-            border: none;
-            border-radius: var(--radius-sm);
-            text-decoration: none;
-            transition: background var(--motion-base) var(--motion-ease), transform 0.15s ease;
-            box-shadow: var(--shadow-md);
-            cursor: pointer;
-        }
-        .hero-cta:hover {
-            background: var(--accent-hover);
-            transform: scale(1.02);
-        }
-
-        /* ---------- headings / section ---------- */
-        .section-title {
-            font-family: var(--font-display);
-            font-size: var(--fs-h2);
-            font-weight: var(--fw-h2);
-            line-height: var(--lh-h2);
-            letter-spacing: var(--ls-h2);
-            color: var(--text-primary);
-            margin-bottom: var(--space-2xl);
-            text-align: center;
-        }
-        .section-title span {
-            color: var(--accent);
-        }
-
-        /* about */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: var(--space-2xl);
-            align-items: center;
-        }
-        .about-text p {
-            color: var(--text-secondary);
-            font-size: var(--fs-body);
-            margin-bottom: var(--space-lg);
-            max-width: 540px;
-        }
-        .about-highlight {
-            color: var(--accent);
-            font-weight: 500;
-        }
-        .about-image {
-            background: var(--bg-surface);
-            border-radius: var(--radius-md);
-            aspect-ratio: 4/3;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid var(--border);
-            color: var(--text-secondary);
-            font-size: var(--fs-small);
-            font-family: var(--font-mono);
-            box-shadow: var(--shadow-card);
-            background-image: radial-gradient(circle at 30% 40%, rgba(212,175,55,0.06) 0%, transparent 70%);
-        }
-
-        /* ---------- services ---------- */
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: var(--space-xl);
-            margin-top: var(--space-lg);
-        }
-        .service-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            padding: var(--space-xl) var(--space-lg);
-            box-shadow: var(--shadow-card);
-            transition: transform var(--motion-base) var(--motion-ease), border-color var(--motion-base);
-            text-align: center;
-        }
-        .service-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--accent);
-        }
-        .service-icon {
-            font-size: 2.8rem;
-            margin-bottom: var(--space-md);
-            display: block;
-        }
-        .service-card h3 {
-            font-family: var(--font-display);
-            font-size: var(--fs-h3);
-            font-weight: var(--fw-h3);
-            margin-bottom: var(--space-sm);
-            color: var(--text-primary);
-        }
-        .service-card .price {
-            font-family: var(--font-mono);
-            color: var(--accent);
-            font-size: var(--fs-mono);
-            margin-bottom: var(--space-sm);
-            letter-spacing: 0.02em;
-        }
-        .service-card p {
-            color: var(--text-secondary);
-            font-size: var(--fs-small);
-        }
-
-        /* ---------- contact ---------- */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: var(--space-xl);
-            margin-top: var(--space-lg);
-            text-align: center;
-        }
-        .contact-item {
-            background: var(--bg-surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            padding: var(--space-xl) var(--space-lg);
-            box-shadow: var(--shadow-card);
-        }
-        .contact-item .icon {
-            font-size: 2rem;
-            color: var(--accent);
-            margin-bottom: var(--space-sm);
-            display: block;
-        }
-        .contact-item h4 {
-            font-family: var(--font-display);
-            font-weight: 500;
-            color: var(--text-primary);
-            margin-bottom: var(--space-xs);
-            font-size: var(--fs-h3);
-        }
-        .contact-item a, .contact-item span {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: var(--fs-body);
-        }
-        .contact-item a:hover {
-            color: var(--accent);
-        }
-
-        /* ---------- footer ---------- */
-        .footer {
-            border-top: 1px solid var(--border);
-            padding: var(--space-lg) 0;
-            text-align: center;
-            color: var(--text-secondary);
-            font-size: var(--fs-small);
-            background: var(--bg-deep);
-        }
-
-        /* ---------- responsive ---------- */
-        @media (max-width: 1023px) {
-            .about-grid {
-                grid-template-columns: 1fr;
-                gap: var(--space-xl);
-            }
-            .about-text p {
-                max-width: 100%;
-            }
-            .hero {
-                height: 70vh;
-                min-height: 500px;
-            }
-        }
-
-        @media (max-width: 767px) {
-            .nav-links {
-                display: none;
-            }
-            .hamburger {
-                display: flex;
-            }
-            .hero {
-                height: 60vh;
-                min-height: 480px;
-            }
-            .hero-content h1 {
-                font-size: clamp(2.4rem, 12vw, 4rem);
-            }
-            .hero-content .tagline {
-                font-size: var(--fs-body);
-            }
-            .section-title {
-                font-size: var(--fs-h3);
-            }
-            .services-grid {
-                grid-template-columns: 1fr;
-            }
-            .contact-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* tablet adjustments */
-        @media (min-width: 768px) and (max-width: 1023px) {
-            .services-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        /* ---------- misc utilities ---------- */
-        .gold-border {
-            border-bottom: 2px solid var(--accent);
-            width: 60px;
-            margin: 0 auto var(--space-lg);
-        }
-        .text-accent {
-            color: var(--accent);
-        }
-
-        /* canvas particles sits behind content */
-        #bk-particles {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        /* ensure content is above canvas */
-        .nav-bar, section, .footer, .mobile-overlay {
-            position: relative;
-            z-index: 2;
-        }
-        .hero-overlay {
-            z-index: 1;
-        }
-        .nav-bar {
-            z-index: var(--z-sticky);
-        }
-        .mobile-overlay {
-            z-index: var(--z-modal-backdrop);
-        }
-    </style>
+    /* ===== REDUCED MOTION ===== */
+    @media (prefers-reduced-motion: reduce) {
+      * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      .parallax-layer { transform: none !important; }
+      .section-reveal { opacity: 1 !important; clip-path: none !important; transform: none !important; }
+      .hero-cta { animation: none !important; box-shadow: none !important; }
+    }
+  </style>
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 </head>
 <body>
 
-    <!-- particle canvas (as provided) -->
-    <canvas id="bk-particles"></canvas>
+  <!-- PARTICLE CANVAS -->
+  <canvas id="bk-particles"></canvas>
 
-    <!-- fixed navigation -->
-    <nav class="nav-bar" id="navbar">
-        <div class="nav-inner">
-            <div class="nav-logo">TIGER<span>CUTS</span></div>
-            <ul class="nav-links">
-                <li><a href="#hero" class="active">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <button class="hamburger" id="hamburgerBtn" aria-label="menu">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </nav>
-
-    <!-- mobile overlay -->
-    <div class="mobile-overlay" id="mobileOverlay">
-        <button class="close-btn" id="closeOverlay">&times;</button>
-        <a href="#hero" class="mobile-link">Home</a>
-        <a href="#about" class="mobile-link">About</a>
-        <a href="#services" class="mobile-link">Services</a>
-        <a href="#contact" class="mobile-link">Contact</a>
+  <!-- NAVIGATION -->
+  <header class="navbar" role="banner">
+    <div class="container">
+      <a href="#" class="nav-logo" aria-label="Tiger Cuts home">TIGER<span>CUTS</span></a>
+      <nav class="nav-links" role="navigation" aria-label="Main">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="hamburger" aria-label="Toggle menu" id="menuToggle" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
+  </header>
 
-    <!-- hero section -->
-    <section id="hero" class="hero">
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-            <h1>TIGER <span>CUTS</span></h1>
-            <p class="tagline">Excellence in every detail. Premium barbering in Houston.</p>
-            <a href="#contact" class="hero-cta">Book now</a>
+  <!-- MOBILE DRAWER -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Navigation">
+    <a href="#home" class="active">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="home" class="hero parallax-container">
+    <div class="hero-bg parallax-layer" data-speed="0.15"></div>
+    <div class="hero-content">
+      <h1 class="hero-headline" aria-label="Tiger Cuts">
+        <span class="char">T</span><span class="char">I</span><span class="char">G</span><span class="char">E</span><span class="char">R</span>
+        <span class="char">&nbsp;</span>
+        <span class="char">C</span><span class="char">U</span><span class="char">T</span><span class="char">S</span>
+      </h1>
+      <p class="hero-sub">Excellence in every detail.</p>
+      <a href="#contact" class="btn btn-primary hero-cta">Book an appointment</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section-reveal">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Story</h2>
+        <div class="gold-line"></div>
+        <p>Where tradition meets modern craftsmanship</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <h3>Precision since 2018</h3>
+          <p>Tiger Cuts was born from a passion for the craft. In the heart of Houston, we built a space where every cut, every shave, and every detail matters. Our barbers are not just stylists — they are artisans dedicated to the timeless art of grooming.</p>
+          <p>We believe that a great haircut is more than a service; it's an experience. From the moment you walk through our doors, expect a ritual of precision, warmth, and uncompromising quality.</p>
         </div>
-    </section>
-
-    <!-- about -->
-    <section id="about">
-        <div class="container">
-            <h2 class="section-title">THE <span>STUDIO</span></h2>
-            <div class="gold-border"></div>
-            <div class="about-grid">
-                <div class="about-text">
-                    <p>We are Tiger Cuts — a modern barbershop rooted in precision, craft, and dark luxury. Every cut is sculpted with intention, every shave a ritual.</p>
-                    <p>Located in the heart of Houston, our studio merges cinematic atmosphere with old-school mastery. <span class="about-highlight">Gold details, deep textures, sharp lines.</span> This is not just a haircut; this is an experience.</p>
-                    <p>From classic fades to modern texture work, we treat your hair with the same dedication a tailor treats a suit. <span class="about-highlight">Excellence in every detail.</span></p>
-                </div>
-                <div class="about-image">
-                    <span>✂️ Interior • moody light</span>
-                </div>
-            </div>
+        <div class="about-image parallax-container">
+          <div class="parallax-layer" data-speed="0.2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+            </svg>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- services -->
-    <section id="services">
-        <div class="container">
-            <h2 class="section-title">PREMIUM <span>SERVICES</span></h2>
-            <div class="gold-border"></div>
-            <div class="services-grid">
-                <div class="service-card">
-                    <span class="service-icon">💈</span>
-                    <h3>Signature Cut</h3>
-                    <div class="price">$55</div>
-                    <p>Precision scissor & clipper work, hot towel finish, and styling.</p>
-                </div>
-                <div class="service-card">
-                    <span class="service-icon">🧔</span>
-                    <h3>Luxury Shave</h3>
-                    <div class="price">$45</div>
-                    <p>Straight razor, steam towels, premium balm — the full ritual.</p>
-                </div>
-                <div class="service-card">
-                    <span class="service-icon">✂️</span>
-                    <h3>Beard Sculpt</h3>
-                    <div class="price">$35</div>
-                    <p>Line-up, shaping, and oil treatment for a sharp, clean look.</p>
-                </div>
-                <div class="service-card">
-                    <span class="service-icon">✨</span>
-                    <h3>Royal Package</h3>
-                    <div class="price">$120</div>
-                    <p>Cut + shave + hot towel + scalp massage. The full Tiger experience.</p>
-                </div>
-            </div>
+  <!-- SERVICES -->
+  <section id="services" class="section-reveal" style="background: var(--bg-surface);">
+    <div class="container">
+      <div class="section-header">
+        <h2>Signature Services</h2>
+        <div class="gold-line"></div>
+        <p>Crafted for the modern gentleman</p>
+      </div>
+      <div class="services-grid">
+        <!-- Card 1 -->
+        <article class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-19a1 1 0 00-1-1h-14a1 1 0 00-1 1v19"/>
+              <path d="M4 7h16"/>
+            </svg>
+          </div>
+          <h3>Classic Cut</h3>
+          <p>Scissor &amp; clipper precision tailored to your style. Includes hot towel &amp; shape-up.</p>
+        </article>
+        <!-- Card 2 -->
+        <article class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M16 8V6a4 4 0 00-8 0v2"/>
+              <path d="M12 16v6"/>
+            </svg>
+          </div>
+          <h3>Royal Shave</h3>
+          <p>Straight razor shave with pre-shave oil, lather, and a soothing aftershave balm.</p>
+        </article>
+        <!-- Card 3 -->
+        <article class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+          </div>
+          <h3>Beard Sculpt</h3>
+          <p>Detailed shaping, line-up, and conditioning to keep your beard sharp and healthy.</p>
+        </article>
+        <!-- Card 4 -->
+        <article class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16v16H4z"/><path d="M9 9h6v6H9z"/>
+            </svg>
+          </div>
+          <h3>Hot Towel Experience</h3>
+          <p>Steam, exfoliation, and a relaxing facial massage — the ultimate refresh.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="section-reveal">
+    <div class="container">
+      <div class="section-header">
+        <h2>What Our Clients Say</h2>
+        <div class="gold-line"></div>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <blockquote>“Tiger Cuts is the only place I trust my hair. The attention to detail is unmatched. Every visit feels like a ritual.”</blockquote>
+          <cite>— Marcus D., Houston</cite>
         </div>
-    </section>
-
-    <!-- contact -->
-    <section id="contact">
-        <div class="container">
-            <h2 class="section-title">GET IN <span>TOUCH</span></h2>
-            <div class="gold-border"></div>
-            <div class="contact-grid">
-                <div class="contact-item">
-                    <span class="icon">📍</span>
-                    <h4>Studio</h4>
-                    <span>3100 Travis St, Suite A<br>Houston, TX 77006</span>
-                </div>
-                <div class="contact-item">
-                    <span class="icon">📞</span>
-                    <h4>Call</h4>
-                    <a href="tel:+17135551234">(713) 555-1234</a>
-                </div>
-                <div class="contact-item">
-                    <span class="icon">✉️</span>
-                    <h4>Email</h4>
-                    <a href="mailto:hello@tigercuts.com">hello@tigercuts.com</a>
-                </div>
-                <div class="contact-item">
-                    <span class="icon">🕐</span>
-                    <h4>Hours</h4>
-                    <span>Mon–Sat: 9am – 7pm<br>Sun: 10am – 4pm</span>
-                </div>
-            </div>
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <blockquote>“From the moment you walk in, you feel the quality. The royal shave changed my grooming routine forever.”</blockquote>
+          <cite>— Jonathan K., Midtown</cite>
         </div>
-    </section>
-
-    <!-- footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>© 2025 Tiger Cuts · Houston, TX · Excellence in every detail.</p>
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <blockquote>“Best barbershop in Houston. Period. The atmosphere, the skill, the gold accents — everything is premium.”</blockquote>
+          <cite>— David L., Heights</cite>
         </div>
-    </footer>
+      </div>
+    </div>
+  </section>
 
-    <!-- all JavaScript -->
-    <script>
-        // --- particle canvas (provided, unchanged) ---
-        (function(){
-            const c=document.getElementById('bk-particles');
-            if(!c)return;
-            const x=c.getContext('2d');
-            let W,H;
-            function r(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;c.style.width=W+'px';c.style.height=H+'px'}
-            window.addEventListener('resize',r);r();
+  <!-- CONTACT -->
+  <section id="contact" class="section-reveal" style="background: var(--bg-surface);">
+    <div class="container">
+      <div class="section-header">
+        <h2>Book Your Visit</h2>
+        <div class="gold-line"></div>
+        <p>Houston's finest grooming experience</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Get in touch</h3>
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>2301 Main St, Suite 100, Houston, TX 77002</span>
+          </div>
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            <span>(713) 555‑0187</span>
+          </div>
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>hello@tigercuts.com</span>
+          </div>
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Mon–Sat: 9am – 8pm<br>Sunday: 10am – 5pm</span>
+          </div>
+        </div>
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you! We will contact you shortly.');">
+          <input type="text" placeholder="Your name" required aria-label="Name">
+          <input type="email" placeholder="Email address" required aria-label="Email">
+          <textarea placeholder="Tell us what you need…" required aria-label="Message"></textarea>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Send message</button>
+        </form>
+      </div>
+    </div>
+  </section>
 
-            const N=30;
-            const PS=[];
-            const ACCENT='rgba(212,175,55,';
-            for(let i=0;i<N;i++){
-                PS.push({
-                    x:Math.random()*W,y:Math.random()*H,
-                    vx:(Math.random()-0.5)*0.8,
-                    vy:(Math.random()-0.5)*0.8,
-                    s:2+Math.random()*3,
-                    o:0.6*Math.random()+0.6*0.3,
-                    p:Math.random()*Math.PI*2
-                });
-            }
-
-            function drawParticles(){
-                for(let i=0;i<N;i++){
-                    const p=PS[i];
-                    p.x+=p.vx;p.y+=p.vy;p.p+=0.02;
-                    if(p.x>W+10)p.x=-10;if(p.x<-10)p.x=W+10;
-                    if(p.y>H+10)p.y=-10;if(p.y<-10)p.y=H+10;
-                    const pulse=0.3+0.7*Math.abs(Math.sin(p.p));
-                    const a=p.o*pulse;
-                    const s=p.s*pulse;
-                    x.beginPath();x.arc(p.x,p.y,s,0,6.28);
-                    x.fillStyle=ACCENT+a+')';
-                    x.fill();
-                    // Glow
-                    const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,s*3);
-                    g.addColorStop(0,ACCENT+(a*0.3)+')');
-                    g.addColorStop(1,'rgba(0,0,0,0)');
-                    x.beginPath();x.arc(p.x,p.y,s*3,0,6.28);
-                    x.fillStyle=g;x.fill();
-                }
-            }
-
-            var mx=-9999,my=-9999;
-            c.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY});
-            c.addEventListener('mouseleave',function(){mx=-9999;my=-9999});
-
-            function loop(){
-                x.clearRect(0,0,W,H);
-                drawParticles();
-                requestAnimationFrame(loop);
-            }
-            loop();
-        })();
-
-        // --- mobile menu ---
-        (function(){
-            const hamburger = document.getElementById('hamburgerBtn');
-            const overlay = document.getElementById('mobileOverlay');
-            const closeBtn = document.getElementById('closeOverlay');
-            const links = document.querySelectorAll('.mobile-link');
-
-            function openMenu() {
-                overlay.classList.add('open');
-            }
-            function closeMenu() {
-                overlay.classList.remove('open');
-            }
-
-            hamburger.addEventListener('click', openMenu);
-            closeBtn.addEventListener('click', closeMenu);
-            links.forEach(link => {
-                link.addEventListener('click', closeMenu);
-            });
-            // close on background click
-            overlay.addEventListener('click', function(e) {
-                if (e.target === overlay) closeMenu();
-            });
-        })();
-
-        // --- active nav highlight (basic) ---
-        (function(){
-            const sections = document.querySelectorAll('section[id]');
-            const navLinks = document.querySelectorAll('.nav-links a');
-            window.addEventListener('scroll', () => {
-                let current = '';
-                sections.forEach(section => {
-                    const top = section.offsetTop - 120;
-                    if (window.scrollY >= top) {
-                        current = section.getAttribute('id');
-                    }
-                });
-                navLinks.forEach(link => {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href') === '#' + current) {
-                        link.classList.add('active');
-                    }
-                });
-            });
-        })();
-    </script>
-</body>
-</html>
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="social-links">
+        <a href="#" aria-label="Instagram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4
